@@ -1,7 +1,25 @@
-# Exclude node_modules directory
-node_modules/
 
-# Exclude environment files
+
+# Local / generated / private files
+node_modules/
+dist/
+dist-mobile/
+build/
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.log
+*.sqlite*
+*.db
+*.keystore
+*.jks
+*.p12
+*.apk
+*.idsig
+*.bak
+data/
+uploads/
+signing.private.json
+local.properties
+.DS_Store
+Thumbs.db
