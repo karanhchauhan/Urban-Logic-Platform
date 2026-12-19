@@ -1,0 +1,83 @@
+:root {
+  --bg: #0A0E1A; --bg2: #0F1525; --bg3: #141B2D; --bg4: #1A2235;
+  --surface: #1E2A3D; --surface2: #243248; --surface3: #2A3A52;
+  --border: #2D3F58; --border2: #3A5070;
+  --accent: #00D4FF; --accent2: #0099CC; --accent3: #00FFB3;
+  --orange: #FF6B35; --yellow: #FFD166; --purple: #9B5DE5; --red: #EF233C;
+  --text: #E8F4FD; --text2: #9BBDD4; --text3: #5C7A96;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--accent); text-decoration: none; }
+button { font-family: 'Space Grotesk', sans-serif; cursor: pointer; }
+input, select, textarea { font-family: 'Space Grotesk', sans-serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border2); }
+
+/* Utility classes */
+.page-fade { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem;
+}
+.card-header {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 1.2rem;
+}
+.card-title { font-size: 14px; font-weight: 600; }
+.card-action { font-size: 12px; color: var(--accent); cursor: pointer; }
+
+.btn {
+  padding: 9px 18px; border-radius: 8px; font-size: 13px;
+  font-weight: 600; cursor: pointer; border: none; transition: all 0.2s;
+}
+.btn-primary { background: var(--accent); color: #0A0E1A; }
+.btn-primary:hover { background: var(--accent3); }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text2); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: transparent; border: 1px solid var(--red); color: var(--red); }
+.btn-danger:hover { background: rgba(239,35,60,0.1); }
+
+.metric-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.2rem 1.5rem;
+}
+.metric-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+.metric-value { font-size: 1.8rem; font-weight: 700; font-family: var(--mono); }
+.metric-change { font-size: 11px; margin-top: 4px; }
+.metric-change.up { color: var(--accent3); }
+.metric-change.down { color: var(--red); }
+
+.status-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 600;
+}
+.status-pending   { background: rgba(255,209,102,0.15); color: var(--yellow); }
+.status-assigned  { background: rgba(155,93,229,0.15);  color: var(--purple); }
+.status-in_transit{ background: rgba(0,212,255,0.12);   color: var(--accent); }
+.status-delivered { background: rgba(0,255,179,0.12);   color: var(--accent3); }
+.status-cancelled { background: rgba(239,35,60,0.12);   color: var(--red); }
+
+table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data-table th { text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid var(--border); }
+table.data-table td { padding: 10px 12px; border-bottom: 1px solid rgba(45,63,88,0.5); }
+table.data-table tr:last-child td { border-bottom: none; }
+table.data-table tr:hover td { background: var(--surface2); }
+.table-wrap { overflow-x: auto; }
+
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 6px; }
+.form-input {
+  width: 100%; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px; color: var(--text); font-size: 14px;
+  font-family: 'Space Grotesk', sans-serif; outline: none; transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--accent); }
+.form-input option { background: var(--bg3); }
